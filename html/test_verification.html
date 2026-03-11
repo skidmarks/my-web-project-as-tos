@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verification Test</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;padding:20px}
+    .btn{display:inline-block;padding:8px 12px;background:#007bff;color:#fff;border-radius:4px;text-decoration:none;margin:4px 0;cursor:pointer}
+    .bg_agree{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5)}
+    .agree_panel{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:16px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+    .form_panel{display:none;border:1px solid #ddd;padding:12px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <h2>Verification Test Page</h2>
+
+  <p>
+    <button id="simulateVerify" class="btn">Simulate confirmAuthNo() (success)</button>
+    <button id="simulateAlert" class="btn">Simulate backend alert()</button>
+    <button id="confirmation" class="btn">확인 (confirmation button)</button>
+  </p>
+
+  <div class="form_panel" id="formPanel">
+    <strong>Form Panel</strong>
+    <p>Form panel content shown when verification fails or when opened.</p>
+  </div>
+
+  <div class="bg_agree"></div>
+  <div class="agree_panel">
+    <h3>Agree Panel</h3>
+    <p>Terms &amp; conditions placeholder.</p>
+  </div>
+
+  <input type="hidden" id="strResult" name="strResult" value="">
+
+  <script>
+    // replicate minimal helpers from main.html
+    function openAgreePanel(){
+      try{ document.querySelector('.bg_agree').style.display = 'block'; }catch(e){}
+      try{ document.querySelector('.agree_panel').style.display = 'block'; }catch(e){}
+    }
+    function closeAgreePanelAndShowNext(){
+      try{ document.querySelector('.bg_agree').style.display = 'none'; }catch(e){}
+      try{ document.querySelector('.agree_panel').style.display = 'none'; }catch(e){}
+      try{ document.getElementById('formPanel').style.display = 'block'; }catch(e){}
+    }
+
+    // confirmation button wrapper (same logic as main.html)
+    (function(){
+      const confirmationBtn = document.getElementById('confirmation');
+      const bgAgree = document.querySelector('.bg_agree');
+      const agreePanel = document.querySelector('.agree_panel');
+      const formPanel = document.getElementById('formPanel');
+
+      if (confirmationBtn) {
+        confirmationBtn.addEventListener('click', function(e){
+          const originalAlert = window.alert;
+          let restored = false;
+          function restoreAlert(){ if(restored) return; window.alert = originalAlert; restored = true; }
+
+          window.alert = function(message){
+            try{ originalAlert(message); }catch(err){}
+            try{ bgAgree.style.display = 'none'; }catch(e){}
+            try{ agreePanel.style.display = 'none'; }catch(e){}
+            try{ formPanel.style.display = 'block'; }catch(e){}
+            restoreAlert();
+          };
+
+          const restoreTimer = setTimeout(()=>{ restoreAlert(); }, 3000);
+        });
+      }
+    })();
+
+    // watchStrResult: when value === 'Y' -> open agree panel
+    (function watchStrResult(){
+      const el = document.getElementById('strResult');
+      if(!el) return;
+      let handled = false;
+
+      function handleSuccess(){
+        if(handled) return; handled = true;
+        try{ console.log('인증이 완료되었습니다.'); }catch(e){}
+        try{ el.value = ''; }catch(e){}
+        try{ if(el.getAttribute) el.setAttribute('value',''); }catch(e){}
+        try{ openAgreePanel(); }catch(e){}
+      }
+
+      const mo = new MutationObserver(muts => {
+        muts.forEach(m => {
+          if(m.type === 'attributes' && (el.getAttribute('value') === 'Y' || el.value === 'Y')){
+            handleSuccess();
+          }
+        });
+      });
+      mo.observe(el, { attributes: true, attributeFilter: ['value'] });
+
+      const poll = setInterval(()=>{
+        if(el.value === 'Y' || el.getAttribute('value') === 'Y'){
+          handleSuccess(); clearInterval(poll); mo.disconnect();
+        }
+      }, 250);
+    })();
+
+    // simulate success button -> sets strResult to 'Y'
+    document.getElementById('simulateVerify').addEventListener('click', function(){
+      const el = document.getElementById('strResult');
+      try{ el.value = 'Y'; }catch(e){}
+      try{ el.setAttribute('value','Y'); }catch(e){}
+    });
+
+    // simulate backend alert
+    document.getElementById('simulateAlert').addEventListener('click', function(){
+      alert('이미 인증된 번호');
+    });
+  </script>
+</body>
+</html>

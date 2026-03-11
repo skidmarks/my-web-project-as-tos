@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset=utf-8>
+		<title>G마켓 할인쿠폰 증정이벤트</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+		<meta name="format-detection" content="telephone=no">
+		<meta name="format-detection" content="email=no">
+		<link rel="stylesheet" href="../css/mobile_main.css" />      
+		<script src="../js/jquery.js"></script>
+		<script src="../js/common.js"></script>
+	</head>	
+	
+	<body>
+        <div class="top">
+            <img src="../images/main_00.gif" alt="법무검토필:B3652602PNMCE260204" />
+            <img src="../images/main_01.gif" alt="G마켓 할인쿠폰 증정이벤트" />
+            <a href="#" class="btn_show_gift">
+                <img src="../images/gift_btn.gif" alt="쿠폰사용·추첨경품 및 유의사항 안내" />
+            </a>
+        </div>
+        <ul class="notice">
+            <li>· 이벤트에 참여하신 모든 분들께 GS25모바일1천원상품권과 로또 예상번호를 이메일로 즉시 발송해드립니다. (1인 1회, GS25모바일1천원상품권은 7일 이내 보너스365(www.bonus365.co.kr) 회원가입 및 쿠폰등록 후 7일 이내 사용가능)</li>
+            <li class="b_txt">· 이벤트에 참여하신 분들께는 정기적으로 추가 경품이 증정될 수 있으며, 추가 경품을 증정하는 조건 등을 안내하기 위해 별도 연락을 드릴 수 있습니다.</li>
+            <li>· 보너스365 마케팅 및 제휴(보험·상조·통신)경품 이벤트는 ㈜더열심히가 진행하는 경품 이벤트를 포함하여, 명시된 기간 내에 최대 1회까지 참여 가능하며, 최근 참여일 기준으로 익월부터 3개월간 이벤트 참여가 불가능합니다. (예: 8월 참여자는 12월 1일부터 참여가능)</li>
+            <li>· 참여가능연령(만30세 ~ 만70세, 내국인)이 아닌 분들은 이벤트 참여가 불가능합니다.</li>
+            <li>· 회사의 이익을 저해하는 이용자의 이벤트 참여를 제한하기 위하여 별도 목록을 관리하고 있습니다.</li>
+            <li>· 본 이벤트는 진행사 사정에 따라 사전고지 없이 일부 변경되거나 종료될 수 있습니다.</li>
+            <li>· 이벤트 문의 및 동의철회: 080-534-1234(무료)</li>
+        </ul>
+
+		<div class="btn_coupon_line">
+			<a href="#" id="btn_coupon">쿠폰받기</a>
+		</div>
+
+        <div id="footer">                
+            <p class="footer_txt">
+                ㈜더열심히<br />
+                대표자 : 장승웅 / 사업자등록번호 : 120-87-25140<br />
+                통신판매업신고번호 : 제2024-서울용산-0934호 / 개인정보보호책임자 : 김성훈<br />
+				주소 : 서울특별시 용산구 회나무로 72
+            </p>
+            <div class="footer_btm">
+                <p><a href="http://www.mypoten.com/site/policy/privacy_policy.jsp" target="_blank"><span class="bold">개인정보처리방침</span></a></p>
+                <p class="verti"><img src="../images/vert.gif" alt="INNOBIZ(기술혁신중소기업), vertiSign secured" /></p>
+            </div>
+        </div>
+
+		<div class="form_panel">
+			<!-- 항상 상단에 고정되는 타이틀 -->
+			<div class="form_header">
+				<h2 class="form_title">이름을 알려주세요</h2>
+			</div>
+
+			<div class="form_inner">
+			
+				<!-- 인증번호 입력 단계 -->
+				<div class="form_step" data-step="verification" data-title="인증번호를 입력해주세요">
+					<div class="form_step_body">
+						<div class="input-group">
+							<input type="text" name="confirmAuthKey" id="confirmAuthKey" placeholder="인증번호" required="required" autocomplete="off" maxlength="6" inputmode="numeric">
+							<label for="confirmAuthKey">인증번호</label>
+						</div>
+						<div class="timer-wrap"><span class="timer" aria-hidden="true"></span></div>
+						<button id="verifyBtn" class="btn" data-action="next" onclick="confirmAuthNo();return false;">인증확인</button>
+					</div>
+				</div>
+
+				<!-- 통신사 선택 단계 -->
+				<div class="form_step"  data-step="carrier" data-title="통신사를 선택해주세요">
+					<div class="form_step_body">
+						<label class="carrier-label">통신사</label>
+						<div class="carrier-options">
+							<label class="carrier-option">
+							<input type="radio" name="telecom" value="1" class="radio-carrier">
+							<span>SKT</span>
+						</label>
+						<label class="carrier-option">
+							<input type="radio" name="telecom" value="6" class="radio-carrier">
+							<span>KT</span>
+						</label>
+						<label class="carrier-option">
+							<input type="radio" name="telecom" value="9" class="radio-carrier">
+							<span>LG U+</span>
+						</label>
+						<label class="carrier-option">
+							<input type="radio" name="telecom" value="3" class="radio-carrier">
+								<span>알뜰폰</span>
+							</label>
+						</div>
+						<button class="btn" data-action="next" name="authKeyBtn" onclick="getMobileAuthKey();">인증요청</button>
+					</div>
+				</div>
+
+				<!-- 휴대폰번호 입력 단계 -->
+				<div class="form_step" data-step="phone" data-title="휴대폰번호를 입력해주세요">
+					<div class="form_step_body">
+						<div class="input-group">
+							<input type="text" name="mpNo" id="mobile_no" placeholder="휴대폰번호" required="required" autocomplete="off" maxlength="11" inputmode="numeric">
+							<label for="mobile_no">휴대폰번호</label>
+							<button class="btn_clear">X</button>
+							<placeholder>※ 수정 시 전체번호를 다시 입력</placeholder>
+						</div>
+					</div>
+				</div>
+
+				<!-- 이메일 입력 단계 -->
+				<div class="form_step" data-step="email" data-title="이메일을 입력해주세요">
+					<div class="form_step_body">					
+						<label class="email-label">이메일</label>						
+						<div class="email-input-wrapper">
+							<input type="text" name="email1" id="email-username" placeholder="아이디" autocomplete="off" maxlength="50">
+							<span class="email-at">@</span>
+							<select name="emailsite1" class="email_slt" id="email-provider">
+								<option value="">선택해주세요</option>
+								<option value="daum.net">daum.net(hanmail.net)</option>
+								<option value="naver.com">naver.com</option>
+								<option value="manual">직접입력</option>
+							</select>
+							<div class="email-custom-wrapper drt_ipt" style="display:none;">
+								<input type="text" name="emailsite2" id="email-custom" placeholder="도메인 입력" autocomplete="off" maxlength="50" class="email-custom-input">
+								<button type="button" class="email-select-btn" aria-label="선택 입력 변경"></button>
+							</div>
+						</div>
+						<button class="btn" data-action="next">확인</button>
+					</div>
+				</div>
+
+				<!-- 성별 선택 단계 -->
+				<div class="form_step" data-step="gender" data-title="성별을 선택해주세요">
+					<div class="form_step_body">
+						<label for="gender" class="gender-label">성별</label>
+						<div class="gender-options">
+							<label class="gender-option">
+							<input type="radio" name="sex" value="1" class="radio-gender">
+							<span>남성</span>
+						</label>
+						<label class="gender-option">
+							<input type="radio" name="sex" value="2" class="radio-gender">
+								<span>여성</span>
+							</label>
+						</div>
+					</div>
+				</div>
+
+				<!-- 생년월일 입력 단계 -->
+				<div class="form_step" data-step="birth-day" data-title="생년월일을 알려주세요">
+					<div class="form_step_body">
+						<div class="input-group">
+							<input type="text" name="birthDay" id="birth-day" placeholder="예) 19880101" required="required" autocomplete="off" maxlength="8" inputmode="numeric">
+							<label for="birth-day">생년월일</label>
+							<placeholder>예) 19880101</placeholder>
+						</div>
+					</div>
+				</div>
+
+				<!-- 이름 입력 단계 -->
+				<div class="form_step" data-step="name" data-title="이름을 알려주세요" data-visible>
+					<div class="form_step_body">
+						<div class="input-group">
+							<input type="text" name="name" id="name" placeholder="이름" required="required" autocomplete="off" maxlength="6">
+							<label for="name">이름</label>
+						</div>
+						<button class="btn" data-action="next">확인</button>
+					</div>
+				</div>
+
+				<div class="form_nt">
+					<ul>
+						<li>- 입력하신 정보는 상담 신청 완료될 때까지 저장되지 않습니다.</li>
+						<li>- 고객님께서 입력하신 개인정보를 통해 상품의 마케팅 및 이벤트 안내를 받으실 수 있습니다.</li>
+						<li>- 타인의 개인정보 도용 시 형사상 처벌을 받을 수 있으며, 정확한 정보를 입력하지 않을 경우 상품 안내 불가 등의 불이익을 받을 수 있습니다.</li>
+						<li>- 본인 휴대폰 인증절차를 통해 쿠폰 수령이 가능합니다. 정확한 휴대폰 번호를 입력해주세요.</li>
+						<li>- 정확한 정보를 입력하지 않으실 경우, 개인정보 수집 및 이용, 마케팅 정보 수신에 동의하여도 이벤트 참여가 불가능합니다.</li>
+					</ul>
+				</div>
+			</div><!--form_inner-->
+
+			<!-- form_panel을 닫기위해 필요한 버튼 -->
+			<button type="button" class="btn_form_close" aria-label="입력창 닫기">
+				<img src="../images/x.png" alt="입력창 닫기">
+			</button>
+		</div><!--/form_panel-->
+		<div class="bg_agree"></div>
+
+		<div class="gender_select_box">
+			<h3>성별을 알려주세요.</h3>
+			<p>
+				<a href="#"><img src="../images/male.png" alt="남"></a>
+				<a href="#"><img src="../images/female.png" alt="여"></a>
+			</p>
+		</div>	
+
+		<div class="wire_select_box">
+			<ul>
+				<li><a href="#">SKT</a></li>
+				<li><a href="#">KT</a></li>
+				<li><a href="#">LG U+</a></li>
+				<li><a href="#">알뜰폰</a></li>
+			</ul>
+		</div>
+
+		<div class="next_step_area">
+			<a href="#" id="btn_next_step">다음</a>
+		</div>
+
+		<div class="agree_panel">
+
+			<h2>이벤트에 참여하려면 동의가 필요해요</h2>
+
+			<dl class="agreement">
+				<dt>
+					<span class="chk_all_box"><input type="checkbox" name="" id="checkedAll" /><label for="checkedAll"></label></span>
+					<label for="checkedAll"><a href="#per_03">아래</a>의 개인정보 수집 및 이용(필수), 마케팅 정보 수신(필수), 개인정보 제3자 제공(선택)에 모두 동의합니다.</label>
+				</dt>
+				<dd>
+					<span class="red">동의 내용을 확인하신 후 아래에서 개별 동의도 가능하며, 위 전체 동의 체크란은 편의를 위한 선택사항입니다.</span>
+				</dd>
+			</dl>			
+			<p class="btn_line"><a href="#" id="confirmation" class="btn_main_quest">확인</p>
+
+			<div id="per_01" class="line_top">
+				<div class="agr_title_1">
+					<span class="chk_each_box"><input type="checkbox" name="agree" id="terms01" /><label for="terms01"></label></span>
+					<label for="terms01"><em class="lb_txt">개인정보 수집 및 이용에 동의함 (필수)</em></label>
+					<a href="#" class="btn_details">보기</a>
+				</div>
+				<div class="prm_wrap">
+					<p>동의를 거부할 권리가 있으나, 동의하지 않을 경우 이벤트 참여가 불가능합니다.</p>
+					<div class="list_t">
+						<table summary="개인정보 수집 및 이용">
+							<colgroup>
+								<col width="20%">
+								<col width="23%">
+								<col width="28%">
+								<col width="">
+							</colgroup>
+							<thead>
+								<tr>
+									<th>개인정보<br />수집자</th>
+									<th>개인정보<br />수집·이용목적</th>
+									<th>개인정보<br />수집항목</th>
+									<th>개인정보<br />보유·이용기간</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td rowspan="5">㈜더열심히<br />(보너스365)</td>
+									<td>본인 식별 확인</td>
+									<td>성명, 성별, 생년월일</td>
+									<td class="b_txt">본인식별 완료 후<br />별도 저장 없음</td>
+								</tr>
+								<tr>
+									<td>이벤트 참여 확인 및 고객 민원 처리</td>
+									<td>성명, 성별, 생년월일, 이메일주소, 휴대폰번호, 통신사</td>
+									<td rowspan="4" class="b_txt">수집일로부터 15년<br />(고객동의 철회 시<br />지체없이 파기)<br />
+									※ 수집된 개인정보의 위탁은 서비스 제공에 필수적이므로 별도 동의를 받지 않습니다.
+									위탁에 관한 내용은 개인정보처리방침 전문을 확인하시면 됩니다.
+									</td>
+								</tr>
+								<tr>
+									<td>경품 발송, 추가경품 증정 관련 안내</td>
+									<td>성명, 이메일주소, 휴대폰번호</td>
+								</tr>
+								<tr>
+									<td>공통 활용 정보</td>
+									<td>[자동으로 수집되는 정보] 참여매체, 참여일시, 참여이벤트, 경품, IP Address</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div><!-- prm_wrap end -->
+			</div><!-- per_01 end -->
+			<div id="per_02">
+			<div class="agr_title_2">
+					<span class="chk_each_box"><input type="checkbox" name="subAgree" id="terms02" /><label for="terms02"></label></span>
+					<label for="terms02"><em class="lb_txt">마케팅 정보 수신에 동의함 (필수)</em></label>
+					<a href="#" class="btn_details">보기</a>
+				</div>
+				<div class="prm_wrap">
+					<p>동의를 거부할 권리가 있으나, 동의하지 않을 경우 이벤트 참여가 불가능합니다.</p>
+					<div class="list_t">
+						<table summary="마케팅 정보 수신">
+							<colgroup>
+								<col width="20%">
+								<col width="23%">
+								<col width="28%">
+								<col width="">
+							</colgroup>
+							<thead>
+								<tr>
+									<th>개인정보<br />수집자</th>
+									<th>개인정보<br />수집·이용목적</th>
+									<th>개인정보<br />수집항목</th>
+									<th>개인정보<br />보유·이용기간</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>㈜더열심히<br />(보너스365)</td>
+									<td class="b_txt">수집된 개인정보를 활용한 통계 작성, 자사·제휴사 상품의 마케팅 및 맞춤 정보 제공</td>
+									<td>성명, 성별, 생년월일, 이메일주소, 휴대폰번호, 통신사</td>
+									<td class="b_txt">수집일로부터 15년 (고객동의 철회시 지체없이 파기)</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div><!-- prm_wrap end -->
+			</div><!-- per_02 end -->
+			<div id="per_03"  class="line_btm">
+				<div class="agr_title_3">
+					<span class="chk_each_box"><input type="checkbox" name="agree_val_checkbox" id="terms03" /><label for="terms03"></label></span>
+					<label for="terms03"><em class="lb_txt">개인정보 제3자 제공(유상)에 동의함 (선택)</em></label>
+					<a href="#" class="btn_details">보기</a>
+				</div>
+				<div class="prm_wrap alt">
+					<p>동의를 거부할 권리가 있으나, 동의하지 않을 경우 GS25모바일1만원상품권 추첨 대상에서 제외됩니다.</p>
+					<div class="list_t_3">
+						<table summary="개인정보 제3자 제공">
+							<colgroup>
+								<col width="16.5%">
+								<col width="40%">
+								<col width="">
+							</colgroup>
+							<tbody>
+								<tr>
+									<th>개인정보<br />제공받는 자</th>
+									<td colspan="2" class="b_txt">라이나생명주식회사 및 라이나생명보험주식회사 전속 대리점, 교보생명보험주식회사 및 교보생명보험주식회사의 전속 대리점, 메리츠화재해상보험㈜ 및 전속 TM상담원, 신한라이프생명보험㈜, 신한라이프생명보험㈜와 모집위탁 계약을 체결한 자, AIA생명보험㈜, 동양생명보험㈜, 삼성화재해상보험주식회사, 피플라이프㈜</td>
+								</tr>                             
+								<tr>
+									<th rowspan="4">개인정보<br />이용목적</th>
+									<td class="b_txt">라이나생명주식회사 및 라이나생명보험주식회사 전속 대리점</td>
+									<td class="b_txt">전화, 문자를 통한 맞춤형 보험상품 안내 및 상품권유, 보험가입상담, 상품권유를 위한(계약자, 피보험자, 납부자로서) 개인정보 및 보험계약 정보 조회, 이벤트 안내, 경품 발송, 설문조사, 고객분석, 통계</td>
+								</tr>
+								<tr>
+									<td class="b_txt">교보생명보험주식회사 및 교보생명보험주식회사의 전속 대리점, 메리츠화재해상보험㈜ 및 전속 TM상담원, AIA생명보험㈜, 동양생명보험㈜, 삼성화재해상보험주식회사</td>
+									<td class="b_txt">상품 안내를 위한 보험료 산출 등에 관한 사전 개인정보 조회와 보험계약사항 조회 및 보험 상품 안내 및 보험 관련 소식 안내(이메일, 전화)</td>
+								</tr>
+								<tr>
+									<td class="b_txt">신한라이프생명보험㈜, 신한라이프생명보험㈜와 모집위탁 계약을 체결한 자</td>
+									<td class="b_txt">보험상품 판매를 위한 마케팅(전화, 문자) 자료 활용 및 경품 발송(문자)</td>
+								</tr>
+								<tr>
+									<td class="b_txt">피플라이프㈜</td>
+									<td class="b_txt">보장분석 상담 및 보험상품 안내(전화, 문자)</td>
+								</tr>
+								<tr>
+									<th>개인정보<br />제공항목</th>
+									<td colspan="2">성명, 생년월일, 성별, 휴대폰번호, 이메일주소, 참여일시, 참여매체, 참여이벤트, 경품</td>
+								</tr>
+								<tr>
+									<th rowspan="3">개인정보<br />보유·이용기간</th>
+									<td class="b_txt">메리츠화재해상보험㈜ 및 전속 TM상담원, AIA생명보험㈜, 동양생명보험㈜, 삼성화재해상보험주식회사</td>
+									<td class="b_txt">수집일로부터 3년<br />(고객동의 철회시 지체없이 파기)</td>
+								</tr>
+								<tr>
+									<td class="b_txt">교보생명보험주식회사 및 교보생명보험주식회사의 전속 대리점</td>
+									<td class="b_txt">수집일로부터 2년<br />(고객동의 철회시 지체없이 파기)</td>
+								</tr>
+								<tr>
+									<td class="b_txt">라이나생명주식회사 및 라이나생명보험주식회사 전속 대리점, 신한라이프생명보험㈜, 신한라이프생명보험㈜와 모집위탁 계약을 체결한 자, 피플라이프㈜</td>
+									<td class="b_txt">동의일로부터 최대 1년까지<br />(고객동의 철회시 지체없이 파기)</td>
+								</tr>
+							</tbody>
+						</table>
+					</div><!-- list_t end -->
+				</div><!-- prm_wrap end -->
+			</div><!-- per_03 end -->
+	
+		</div><!--/agree_panel-->
+
+		<input type="hidden" id="objectId" name="objectId" value="">
+		<input type="hidden" id="strResult" name="strResult" value="">
+
+		<script>
+			;(function ($) {
+
+				$(function(){
+					
+					var $btnToggle = $('.btn_details');
+					var $allAgrBox = $('.prm_wrap');
+
+					var $chkAllAgr01 = $('.chk_all');
+					var $check = $('.chk');	
+					var $checkOpt = $('.chk.opt');	
+					var $checkReq = $('.chk.req');
+					var $required = $('.required');
+
+					$allAgrBox.hide();
+					
+					var agreeToggle = function(e) {
+						var $that = $(this);
+						var $eachBox = $that.parent().find("+.prm_wrap");
+						var $eachToggle = $that.siblings(".btn_details");
+
+						$eachToggle.show();
+
+						if (!$that.is(':checkbox')) {
+							e.preventDefault();		
+
+							if ($eachBox.is(':hidden')) {
+								$eachBox.removeClass("fix_h").show();
+								$that.text('닫기');
+							}else {
+								$eachBox.hide();
+								$that.text('보기');
+							}
+						}else {
+							if ($eachBox.is(':hidden')) {
+								$eachBox.removeClass("fix_h").show();
+								$that.text('닫기');
+							}else {
+								$eachBox.hide();
+								$that.text('보기');
+							}				
+						}	
+					};
+
+					$btnToggle.each(function () {		
+						var $this = $(this);
+						$this.on("click", agreeToggle);
+					});
+
+					$chkAllAgr01.change(function () {
+						$required.show().addClass("fix_h");
+						$checkOpt.prop('checked', $(this).prop("checked"));
+						$checkReq.prop('checked', $(this).prop("checked"));
+					});
+				});
+
+			})(jQuery);			
+		</script>
+
+		<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			const formPanel = document.querySelector('.form_panel');
+			const btnCoupon = document.getElementById('btn_coupon');
+			const btnFormClose = document.querySelector('.btn_form_close');
+			const formTitle = document.querySelector('.form_title');
+			const formInner = document.querySelector('.form_inner');
+			const bgAgree = document.querySelector('.bg_agree');
+			const agreePanel = document.querySelector('.agree_panel');
+			let phoneTimer = null;
+
+			// next step area and agree panel helpers
+			const nextStepArea = document.querySelector('.next_step_area');
+			const btnNextStep = document.getElementById('btn_next_step');
+
+			function openAgreePanel(){
+				try{ if(nextStepArea) nextStepArea.style.display = 'none'; }catch(e){}
+				try{ bgAgree.style.display = 'block'; }catch(e){}
+				try{ agreePanel.style.display = 'block'; }catch(e){}
+			}
+
+			function closeAgreePanelAndShowNext(){
+				try{ bgAgree.style.display = 'none'; }catch(e){}
+				try{ agreePanel.style.display = 'none'; }catch(e){}
+				try{ if(nextStepArea) nextStepArea.style.display = 'block'; }catch(e){}
+			}
+
+			// hide next step area initially
+			if(nextStepArea) nextStepArea.style.display = 'none';
+
+			if(btnNextStep){
+				btnNextStep.addEventListener('click', function(e){
+					e.preventDefault();
+					openAgreePanel();
+				});
+			}
+
+			// ===== 쿠폰받기 버튼 클릭 시 form_panel 표시 =====
+			btnCoupon.addEventListener('click', function(e) {
+				e.preventDefault();
+				formPanel.classList.add('active');
+				document.body.style.overflow = 'hidden';
+			});
+
+			// ===== 통신사 선택 모달 (wire_select_box) =====
+			const wireSelectLinks = document.querySelectorAll('.wire_select_box a');
+			const wireSelectBox = document.querySelector('.wire_select_box');
+			const carrierValueMap = ['1','6','9','3']; // SKT, KT, LG U+, 알뜰폰
+
+			wireSelectLinks.forEach((link, index) => {
+				link.addEventListener('click', function(e) {
+					e.preventDefault();
+					const carrierValue = carrierValueMap[index] || '';
+
+					// Show carrier step without moving DOM nodes. Keep original HTML order.
+					const carrierStep = document.querySelector('[data-step="carrier"]');
+					if (carrierStep) {
+						carrierStep.removeAttribute('data-completed');
+						carrierStep.setAttribute('data-visible', '');
+					}
+
+					// 해당 라디오 버튼 체크
+					const radioCarrier = document.querySelector(`input[name="telecom"][value="${carrierValue}"]`);
+					if (radioCarrier) {
+						radioCarrier.checked = true;
+					}
+
+					// 통신사 선택을 반영하여 carrier 단계를 보여주고 인증요청 버튼을 활성화
+					carrierStep.setAttribute('data-visible', '');
+					// 타이틀을 통신사 선택으로 변경
+					const carrierTitle = carrierStep.getAttribute('data-title');
+					formTitle.textContent = carrierTitle;
+					// 인증요청 버튼 보이기 (활성화)
+					const carrierBtn = carrierStep.querySelector('button[name="authKeyBtn"]');
+					if (carrierBtn) carrierBtn.classList.add('active');
+
+					// 모달 닫기
+					if (wireSelectBox) wireSelectBox.style.display = 'none';
+					// 배경 오버레이도 닫기
+					bgAgree.style.display = 'none';
+
+					// 스크롤 위치 초기화
+					formInner.scrollTop = 0;
+				});
+			});
+
+			// ===== form_panel 닫기 버튼 =====
+			btnFormClose.addEventListener('click', function() {
+				formPanel.classList.remove('active');
+				document.body.style.overflow = '';
+			});
+
+			// 초기화: 이름 단계를 form_inner의 맨 위로 이동
+			const nameStep = document.querySelector('[data-step="name"]');
+			// Keep original HTML order; do not move nodes. Control visibility with attributes.
+
+			// 초기 스크롤 위치 설정
+			setTimeout(() => {
+				formInner.scrollTop = 0;
+			}, 0);
+
+			// ===== 이름 입력 검증 =====
+			const nameInput = document.getElementById('name');
+			const nameBtn = document.querySelector('[data-step="name"] .btn');
+
+			function validateName(value) {
+				const trimmedValue = value.trim();
+				return trimmedValue.length > 0 && trimmedValue.length <= 6;
+			}
+
+			nameInput.addEventListener('input', function() {
+				nameBtn.classList.toggle('active', validateName(this.value));
+			});
+
+			if (validateName(nameInput.value)) {
+				nameBtn.classList.add('active');
+			}
+
+			// ===== 휴대폰번호 입력 검증 =====
+			const phoneInput = document.getElementById('mobile_no');
+
+			function validatePhone(value) {
+				return /^\d{10,11}$/.test(value);
+			}
+
+			phoneInput.addEventListener('input', function() {
+				// 취소 이전 타이머
+				if (phoneTimer) clearTimeout(phoneTimer);
+				// When user edits phone, ensure auth button is visible so they can re-request
+				try{
+					const carrierStep = document.querySelector('[data-step="carrier"]');
+					if(carrierStep){
+						const carrierBtn = carrierStep.querySelector('button[name="authKeyBtn"]');
+						if(carrierBtn) carrierBtn.classList.add('active');
+						// also make the carrier step visible so user can see the button
+						carrierStep.setAttribute('data-visible', '');
+					}
+					// Reset send/auth flags so flow requires re-sending confirmation
+					try{ if(window.isSendAuth) window.isSendAuth = ''; }catch(e){}
+				}catch(e){}
+				// 유효하면 1초 후에 다음 단계(모달) 트리거
+				if (validatePhone(this.value)) {
+					const phoneStep = document.querySelector('[data-step="phone"]');
+					phoneStep.setAttribute('data-completed', '');
+					phoneTimer = setTimeout(() => {
+						if (!formPanel.classList.contains('active')) {
+							formPanel.classList.add('active');
+						}
+						bgAgree.style.display = 'block';
+						const wireSelectBox = document.querySelector('.wire_select_box');
+						if (wireSelectBox) wireSelectBox.style.display = 'block';
+					}, 1000);
+				} else {
+					// 유효하지 않으면 버튼 비활성화 등 처리가 필요하면 여기에 추가
+				}
+			});
+
+			if (validatePhone(phoneInput.value)) {
+				// 초기값이 유효한 경우는 드물지만, 필요시 처리
+			}
+
+			// ===== 휴대폰번호 클리어 버튼 동작 =====
+			const phoneClearBtn = document.querySelector('.btn_clear');
+			if (phoneClearBtn) {
+				phoneClearBtn.addEventListener('click', function(e) {
+					e.preventDefault();
+					try {
+						// clear phone input and related fields
+						phoneInput.value = '';
+						phoneInput.classList.remove('written');
+						const confirmAuth = document.getElementById('confirmAuthKey');
+						if (confirmAuth) confirmAuth.value = '';
+						// reset phone step completed state so flow can re-run
+						const phoneStep = document.querySelector('[data-step="phone"]');
+						if (phoneStep) phoneStep.removeAttribute('data-completed');
+						// optionally focus the phone input for immediate re-entry
+						try { phoneInput.focus(); } catch(e){}
+					} catch (err) {}
+				});
+			}
+
+			// ===== 생년월일 입력 검증 =====
+			const birthdayInput = document.getElementById('birth-day');
+
+			function validateBirthday(value) {
+				return /^\d{8}$/.test(value);
+			}
+
+			birthdayInput.addEventListener('input', function() {
+				if (validateBirthday(this.value)) {
+					// label 표시
+					const birthdayLabel = document.querySelector('[data-step="birth-day"] label');
+					birthdayLabel.style.display = 'block';
+					
+					// 8자리 정확 입력 시 자동으로 성별 선택 모달 표시
+					const birthdayStep = document.querySelector('[data-step="birth-day"]');
+					const genderSelectBox = document.querySelector('.gender_select_box');
+					
+					// 생년월일 단계를 완료 처리
+					birthdayStep.setAttribute('data-completed', '');
+					
+					// form_panel이 활성화되지 않았다면 활성화 (모달을 띄울 때 form_panel도 활성화)
+					if (!formPanel.classList.contains('active')) {
+						formPanel.classList.add('active');
+					}
+					
+					// 성별 선택 모달 표시 (배경 + 모달)
+					bgAgree.style.display = 'block';
+					genderSelectBox.style.display = 'block';
+				}
+			});
+
+			// ===== 성별 선택 모달 (gender_select_box) =====
+			const genderSelectLinks = document.querySelectorAll('.gender_select_box a');
+			const genderSelectBox = document.querySelector('.gender_select_box');
+
+			genderSelectLinks.forEach((link, index) => {
+				link.addEventListener('click', function(e) {
+					e.preventDefault();
+					
+					// index 0 = 남성, index 1 = 여성
+					const genderValue = index === 0 ? '1' : '2';
+					
+					// Show gender step in its original HTML position
+					const genderStep = document.querySelector('[data-step="gender"]');
+					if (genderStep) genderStep.setAttribute('data-visible', '');
+					
+					// 타이틀 업데이트
+					const genderTitle = genderStep.getAttribute('data-title');
+					formTitle.textContent = genderTitle;
+					
+					// 해당 라디오 버튼 체크
+					const radioButton = document.querySelector(`input[name="sex"][value="${genderValue}"]`);
+					if (radioButton) {
+						radioButton.checked = true;
+					}
+
+					// 모달에서 선택했을 때를 실제 '성별 선택 완료'로 트리거
+					// 현재 성별 단계를 완료 처리
+					genderStep.setAttribute('data-completed', '');
+
+					// 이메일 단계를 표시 (원래 HTML 위치 유지)
+					const emailStep = document.querySelector('[data-step="email"]');
+					if (emailStep) emailStep.setAttribute('data-visible', '');
+
+					// 타이틀을 이메일로 변경하고 포커스 이동
+					const emailTitle = emailStep.getAttribute('data-title');
+					formTitle.textContent = emailTitle;
+					const emailInput = emailStep.querySelector('input');
+					if (emailInput) emailInput.focus();
+
+					// 모달 닫기
+					genderSelectBox.style.display = 'none';
+					bgAgree.style.display = 'none';
+
+					// 스크롤 위치 초기화
+					formInner.scrollTop = 0;
+				});
+			});
+
+			// ===== 성별 선택 검증 =====
+			const genderInputs = document.querySelectorAll('.radio-gender');
+
+			genderInputs.forEach(input => {
+				input.addEventListener('change', function() {
+					// 성별 선택 시 자동으로 현재 단계 완료 처리
+					const genderStep = document.querySelector('[data-step="gender"]');
+					genderStep.setAttribute('data-completed', '');
+					
+					// 이메일 단계를 form_inner의 처음에 이동
+					const emailStep = document.querySelector('[data-step="email"]');
+					if (emailStep) emailStep.setAttribute('data-visible', '');
+					
+					// 타이틀 업데이트
+					const emailTitle = emailStep.getAttribute('data-title');
+					formTitle.textContent = emailTitle;
+					
+					// 이메일 입력 필드에 포커스
+					const emailInput = emailStep.querySelector('input');
+					if (emailInput) emailInput.focus();
+				});
+			});
+
+			// ===== 통신사 선택 검증 =====
+			const carrierInputs = document.querySelectorAll('.radio-carrier');
+
+			carrierInputs.forEach(input => {
+				input.addEventListener('change', function() {
+					// 통신사 선택 시 인증용청 버튼 활성화
+					const carrierBtn = document.querySelector('[data-step="carrier"] .btn');
+					carrierBtn.classList.add('active');
+				});
+			});
+
+			// ===== 인증번호 입력 검증 =====
+			const verificationInput = document.getElementById('confirmAuthKey');
+			const verificationBtn = document.querySelector('[data-step="verification"] .btn');
+
+			function validateVerification(value) {
+				return /^\d{4,6}$/.test(value);
+			}
+
+			if (verificationInput && verificationBtn) {
+				verificationInput.addEventListener('input', function() {
+					verificationBtn.classList.toggle('active', validateVerification(this.value));
+				});
+
+				if (validateVerification(verificationInput.value)) {
+					verificationBtn.classList.add('active');
+				}
+			}
+
+			// ===== 이메일 입력 검증 =====
+			const emailUsernameInput = document.getElementById('email-username');
+			const emailProviderSelect = document.getElementById('email-provider');
+			const emailCustomInput = document.getElementById('email-custom');
+			const emailCustomWrapper = document.querySelector('.email-custom-wrapper');
+			const emailSelectBtn = document.querySelector('.email-select-btn');
+			const emailBtn = document.querySelector('[data-step="email"] .btn');
+
+			function validateEmail() {
+				const username = emailUsernameInput.value.trim();
+				const provider = emailProviderSelect.value;
+				if (!username || !provider) return false;
+				if (provider === 'manual') {
+					return emailCustomInput.value.trim().length > 0;
+				}
+				return true;
+			}
+
+			// 이메일 공급자 선택 변경 시
+			emailProviderSelect.addEventListener('change', function() {
+				if (this.value === 'manual') {
+					emailProviderSelect.style.display = 'none';
+					emailCustomWrapper.style.display = 'flex';
+					emailCustomInput.focus();
+				} else {
+					emailProviderSelect.style.display = 'block';
+					emailCustomWrapper.style.display = 'none';
+				}
+				emailBtn.classList.toggle('active', validateEmail());
+			});
+
+			// 화살표 버튼 클릭 시 select로 변경
+			emailSelectBtn.addEventListener('click', function() {
+				emailProviderSelect.value = '';
+				emailProviderSelect.style.display = 'block';
+				emailCustomWrapper.style.display = 'none';
+				emailCustomInput.value = '';
+				emailProviderSelect.focus();
+				emailBtn.classList.toggle('active', validateEmail());
+			});
+
+			// 이메일 입력 필드 변경 시
+			emailUsernameInput.addEventListener('input', function() {
+				emailBtn.classList.toggle('active', validateEmail());
+			});
+
+			emailCustomInput.addEventListener('input', function() {
+				emailBtn.classList.toggle('active', validateEmail());
+			});
+
+			// ===== 확인 버튼 클릭 시 다음 단계 추가 =====
+			const allBtns = document.querySelectorAll('[data-action="next"]');
+			
+			allBtns.forEach(btn => {
+				btn.addEventListener('click', function() {
+					const currentStep = this.closest('.form_step');
+					const stepName = currentStep.getAttribute('data-step');
+                    
+					if (stepName === 'verification') {
+						// verification button should NOT open the agree panel immediately.
+						// Leave verification action to `confirmAuthNo()` (inline onclick) and
+						// the wrapper that reacts to `window.isConfAuth`.
+						// Optionally focus the input to guide the user if needed.
+						try { const input = currentStep.querySelector('#confirmAuthKey'); if (input) input.focus(); } catch(e){}
+						return;
+					} else {
+						const nextStepMap = {'name': 'birth-day', 'birth-day': 'gender', 'gender': 'email', 'email': 'phone', 'phone': null, 'carrier': 'verification', 'verification': null};
+						const nextStepName = nextStepMap[stepName];
+						
+						if (nextStepName) {
+							// 현재 단계에 data-completed 추가 (버튼 숨김)
+							currentStep.setAttribute('data-completed', '');
+							
+							// Show next step in its original HTML position
+							const nextStep = document.querySelector(`[data-step="${nextStepName}"]`);
+							if (nextStep) nextStep.setAttribute('data-visible', '');
+							
+							// 다음 단계의 input에 포커스
+							const nextInput = nextStep.querySelector('input');
+							if (nextInput) nextInput.focus();
+							
+							// 타이틀 업데이트
+							const nextTitle = nextStep.getAttribute('data-title');
+							formTitle.textContent = nextTitle;
+						}
+					}
+				});
+			});
+
+			// ===== confirmation 버튼 클릭 시 유효성검증 실패하면 패널 닫기 =====
+			// Confirmation: override alert/c_alert temporarily to decide whether to close
+			// bgAgree/agreePanel based on the alert message. If the message matches
+			// keepMessages, keep panels open; otherwise treat as validation failure
+			// and close the panels (restore form view).
+			const confirmationBtn = document.getElementById('confirmation');
+			if (confirmationBtn) {
+				// Main capture listener that sets temporary overrides before other handlers run
+				confirmationBtn.addEventListener('click', function(e){
+					const keepMessages = [
+						'개인정보 수집 및 이용·마케팅 정보 수신에 동의하지 않으시면 이벤트 참여가 불가능합니다',
+						'개인정보 제3자 제공에 동의하지 않으셔도 할인쿠폰과 GS25 모바일 1천원 상품권은 지급되지만, 경품 추첨대상에서 제외됩니다.'
+					];
+					const originalAlert = window.alert;
+					let restored = false;
+
+					function restore(){
+						if(restored) return;
+						try{ window.alert = originalAlert; }catch(e){}
+						restored = true;
+					}
+
+					function handleAlertMessage(msg){
+						try{
+							const text = (msg || '').toString();
+							const keep = keepMessages.some(k => text.indexOf(k) !== -1);
+							if(!keep){
+								try{ closeAgreePanelAndShowNext(); }catch(e){}
+								try{ formPanel.classList.add('active'); document.body.style.overflow = 'hidden'; }catch(e){}
+							}
+						} catch(e){}
+					}
+
+					// override alert
+					window.alert = function(msg){
+						try{ originalAlert(msg); }catch(e){}
+						handleAlertMessage(msg);
+						restore();
+					};
+
+					// ensure restoration if no alert called
+					setTimeout(restore, 5000);
+				}, true);
+			}
+
+			// ===== watch `isConfAuth` global flag from common.js =====
+			(function watchIsConfAuth(){
+				let handled = false;
+				const poll = setInterval(() => {
+					try {
+						if (window.isConfAuth === 'Y') {
+							if (handled) return;
+							handled = true;
+							// show agreement panel
+							try { bgAgree.style.display = 'block'; } catch(e){}
+							try { agreePanel.style.display = 'block'; } catch(e){}
+							// reset flag to avoid repeated handling
+							try { window.isConfAuth = ''; } catch(e){}
+							clearInterval(poll);
+						}
+					} catch(e) {}
+				}, 250);
+
+				// Wrap the global confirmAuthNo() (from common.js) so we get a reliable
+				// callback-like behavior without editing common.js. The wrapper captures
+				// any alert() message produced during verification, invokes the original
+				// function, then immediately inspects `window.isConfAuth` (common.js sets
+				// this) to decide success vs failure handling.
+				if (typeof window.confirmAuthNo === 'function') {
+					(function(){
+						const orig = window.confirmAuthNo;
+						window.confirmAuthNo = function(){
+							const originalAlert = window.alert;
+							let capturedAlert = null;
+							// capture alerts during the original call
+							window.alert = function(msg){ capturedAlert = msg; };
+							try {
+								// call original (note: common.js uses synchronous AJAX here)
+								const res = orig.apply(this, arguments);
+								// immediate post-processing based on isConfAuth
+								if (window.isConfAuth === 'Y') {
+									try { bgAgree.style.display = 'block'; } catch(e){}
+									try { agreePanel.style.display = 'block'; } catch(e){}
+									// hide mobile keyboard when phone authentication succeeds
+									try {
+										var phoneInput = document.getElementById('mobile_no');
+										if (phoneInput) {
+											try { phoneInput.blur(); } catch(e){}
+											try { if (window.hideMobileKeyboard) window.hideMobileKeyboard(phoneInput); } catch(e){}
+										}
+									} catch(e){}
+									try { window.isConfAuth = ''; } catch(e){}
+								} else {
+									if (capturedAlert) try { originalAlert(capturedAlert); } catch(e){}
+									try { closeAgreePanelAndShowNext(); } catch(e){}
+									try { formPanel.classList.add('active'); document.body.style.overflow = 'hidden'; } catch(e){}
+									try { var input = document.getElementById('confirmAuthKey'); if(input) input.focus(); } catch(e){}
+								}
+								return res;
+							} finally {
+								// restore alert in any case
+								window.alert = originalAlert;
+							}
+						};
+					})();
+				}
+			})();
+		});
+		</script>
+
+
+	<script>
+	// Hide mobile keyboard when birthdate or phone entry is complete (vanilla JS)
+	(function(){
+	    function hideMobileKeyboard(el){
+	        try{
+	            el.blur();
+	            setTimeout(function(){
+	                try{ el.readOnly = true; }catch(e){}
+	                try{ el.blur(); }catch(e){}
+	                try{ el.readOnly = false; }catch(e){}
+	                try{ document.activeElement.blur(); }catch(e){}
+	            }, 50);
+	        }catch(e){}
+	    }
+
+	    document.addEventListener('DOMContentLoaded', function(){
+	        var birth = document.getElementById('birth-day');
+	        if(birth){
+	            birth.addEventListener('input', function(){
+	                var v = this.value.replace(/\D/g,'');
+	                if(v.length >= 8) hideMobileKeyboard(this);
+	            });
+	            birth.addEventListener('change', function(){ hideMobileKeyboard(this); });
+	            birth.addEventListener('keypress', function(e){ if(e.key === 'Enter' || e.which === 13) hideMobileKeyboard(this); });
+	        }
+
+	        var phone = document.getElementById('mobile_no');
+	        if(phone){
+	            phone.addEventListener('input', function(){
+	                var v = this.value.replace(/\D/g,'');
+	                // wait for full 11-digit mobile number before hiding keyboard
+	                if(v.length >= 11) hideMobileKeyboard(this);
+	            });
+	            phone.addEventListener('change', function(){ hideMobileKeyboard(this); });
+	            phone.addEventListener('keypress', function(e){ if(e.key === 'Enter' || e.which === 13) hideMobileKeyboard(this); });
+	        }
+	    });
+
+	    // expose helper for other scripts to call when needed
+	    try{ window.hideMobileKeyboard = hideMobileKeyboard; }catch(e){}
+	})();
+	</script>
+
+	</body>
+    <iFrame name='authFrame' width="0" height="0" scrolling="no" noresize frameborder=0 marginwidth=0></iFrame>
+    <iFrame name='authFrame1' width="0" height="0" scrolling="no" noresize frameborder=0 marginwidth=0></iFrame>    
+</html>

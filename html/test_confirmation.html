@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Test: confirmation button</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:16px}
+    iframe{width:100%;height:640px;border:1px solid #ccc}
+    .controls{margin:12px 0}
+    button{padding:8px 12px;margin-right:8px}
+    pre{background:#f6f6f6;padding:8px;border:1px solid #e1e1e1}
+  </style>
+</head>
+<body>
+  <h3>Test harness: click `confirmation` inside main.html</h3>
+  <div class="controls">
+    <button id="clickBtn">Click confirmation in iframe</button>
+    <button id="showStates">Read states</button>
+    <button id="openForm">Open form panel in iframe</button>
+    <button id="autoTest">Auto test (click + trigger alert)</button>
+    <button id="simSuccess">Simulate success (set isConfAuth='Y')</button>
+  </div>
+  <div>
+    <iframe id="mainFrame" src="main.html"></iframe>
+  </div>
+  <h4>Iframe DOM state</h4>
+  <pre id="status">(waiting for iframe load)</pre>
+
+  <script>
+    const iframe = document.getElementById('mainFrame');
+    const status = document.getElementById('status');
+    const clickBtn = document.getElementById('clickBtn');
+    const showBtn = document.getElementById('showStates');
+    const openFormBtn = document.getElementById('openForm');
+    const autoTestBtn = document.getElementById('autoTest');
+    const simSuccessBtn = document.getElementById('simSuccess');
+
+    function withDoc(fn) {
+      const win = iframe.contentWindow;
+      const doc = iframe.contentDocument || win.document;
+      if (!doc) {
+        alert('iframe document not available yet');
+        return;
+      }
+      try { fn(win, doc); } catch (e) { alert('Error accessing iframe: ' + e); }
+    }
+
+    function updateStatus() {
+      withDoc((win, doc) => {
+        const bg = doc.querySelector('.bg_agree');
+        const agree = doc.querySelector('.agree_panel');
+        const next = doc.querySelector('.next_step_area');
+        const form = doc.querySelector('.form_panel');
+        const conf = doc.getElementById('confirmation');
+        // Prefer computed style for visibility since main.html may use CSS rules
+        const nextDisplay = next ? (win.getComputedStyle(next).display) : 'N/A';
+        status.textContent = '' +
+          'bg.display=' + (bg ? bg.style.display : 'N/A') + '\n' +
+          'agree.display=' + (agree ? agree.style.display : 'N/A') + '\n' +
+          'next.display(computed)=' + nextDisplay + '\n' +
+          'form.active=' + (form ? form.classList.contains('active') : 'N/A') + '\n' +
+          'confirmation.exists=' + (!!conf) + '\n' +
+          'confirmation.disabled=' + (conf ? conf.disabled : 'N/A');
+      });
+    }
+
+    iframe.addEventListener('load', () => {
+      updateStatus();
+    });
+
+    clickBtn.addEventListener('click', () => {
+      withDoc((win, doc) => {
+        const btn = doc.getElementById('confirmation');
+        if (!btn) { alert('`confirmation` button not found in iframe'); return; }
+        // simulate a user click
+        btn.click();
+        // allow any handlers to run
+        setTimeout(updateStatus, 250);
+      });
+    });
+
+    showBtn.addEventListener('click', updateStatus);
+
+    openFormBtn.addEventListener('click', () => {
+      withDoc((win, doc) => {
+        const form = doc.querySelector('.form_panel');
+        if (!form) { alert('form_panel not found'); return; }
+        form.classList.add('active');
+        doc.body.style.overflow = 'hidden';
+        setTimeout(updateStatus, 100);
+      });
+    });
+
+    // Auto test: click confirmation inside iframe, then trigger an alert in iframe
+    // to simulate backend warning. This exercises the override installed by
+    // the iframe's confirmation click handler.
+    autoTestBtn.addEventListener('click', () => {
+      withDoc((win, doc) => {
+        const btn = doc.getElementById('confirmation');
+        if (!btn) { alert('`confirmation` button not found in iframe'); return; }
+        // click to install alert wrapper
+        btn.click();
+        // after a short delay call iframe's alert so the wrapper catches it
+        setTimeout(() => {
+          try {
+            win.alert('유효성검증 실패 - 테스트 alert');
+          } catch (e) {
+            console.error('failed to call iframe alert', e);
+          }
+          // give iframe handlers enough time to run
+          setTimeout(updateStatus, 600);
+        }, 150);
+      });
+    });
+
+    // Simulate a successful verification by setting isConfAuth='Y' inside iframe.
+    // The main.html code polls for `window.isConfAuth === 'Y'` and will open the
+    // agree panel when it sees that. This avoids touching other sources.
+    simSuccessBtn.addEventListener('click', () => {
+      withDoc((win, doc) => {
+        try {
+          win.isConfAuth = 'Y';
+        } catch (e) {
+          alert('unable to set isConfAuth in iframe: ' + e);
+          return;
+        }
+        // allow the poller in main.html to detect the change
+        setTimeout(updateStatus, 700);
+      });
+    });
+
+  </script>
+</body>
+</html>

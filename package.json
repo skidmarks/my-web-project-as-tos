@@ -1,0 +1,12 @@
+{
+  "name": "gmarket-event",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node html/test_alert.js",
+    "ci": "npm ci && npm run test"
+  },
+  "devDependencies": {
+    "jsdom": "^21.1.0"
+  }
+}
